@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
+using CubeGame.Core.Rooms;
 
-namespace CubeGame.Core
+namespace CubeGame.Core.Grid
 {
     public class CubeShifter
     {
@@ -61,12 +63,12 @@ namespace CubeGame.Core
         }
         private void SlideZ(int z)
         {
-            for (int y = 1; y <= _size; y++)
+            for (int x = 1; x <= _size; x++)
             {
-                Room temp = _grid[_size - 1, y - 1, z - 1];
-                for (int x = _size; x > 1; x--)
-                    _grid[x - 1, y - 1, z - 1] = _grid[x - 2, y - 1, z - 1];
-                _grid[0, y - 1, z - 1] = temp;
+                Room temp = _grid[x - 1, _size - 1, z - 1];
+                for (int y = _size; y > 1; y--)
+                    _grid[x - 1, y - 1, z - 1] = _grid[x - 1, y - 2, z - 1];
+                _grid[x - 1, 0, z - 1] = temp;
             }
         }
     }

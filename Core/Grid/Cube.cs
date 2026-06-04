@@ -1,11 +1,12 @@
-namespace CubeGame.Core;
+namespace CubeGame.Core.Rooms;
 
 public class Cube
 {
     private Room[,,] _rooms;
     public int _size;
 
-    public int Size { get { return _size;  } }
+    public int Size { get { return _size; } }
+
     public Cube(int size)
     {
         _size = size;
@@ -33,13 +34,13 @@ public class Cube
     {
         string result = "";
         for (int z = 0; z < _size; z++)
-        for (int y = 0; y < _size; y++)
-        for (int x = 0; x < _size; x++)
-        {
+            for (int y = 0; y < _size; y++)
+                for (int x = 0; x < _size; x++)
+                {
                     Room r = _rooms[x, y, z];
                     if (r != null)
                         result += r.ToString() + "\n";
-        }
+                }
         return result;
     }
 }

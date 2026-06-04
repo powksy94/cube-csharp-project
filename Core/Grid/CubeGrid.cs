@@ -1,7 +1,8 @@
 using System;
-using CubeGame.Core;
+using System.Collections.Generic;
+using CubeGame.Core.Rooms;
 
-namespace CubeGame
+namespace CubeGame.Core.Grid
 {
     public class CubeGrid
     {
@@ -23,7 +24,7 @@ namespace CubeGame
                 for (int y = 1; y <= GridSize; y++)
                     for (int z = 1; z <= GridSize; z++)
                     {
-                        int[] numbers = RoomNumberGenerator.Generate(x, y, z, GridSize);
+                        int[] numbers = RoomGenerator.GenerateCoordinates(x, y, z, GridSize);
                         _grid[x - 1, y - 1, z - 1] = new Room(x, y, z, numbers);
                     }
         }

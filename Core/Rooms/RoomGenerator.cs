@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace CubeGame.Core
+namespace CubeGame.Core.Rooms
 {
     public static class RoomGenerator
     {

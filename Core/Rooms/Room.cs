@@ -1,4 +1,4 @@
-namespace CubeGame.Core
+namespace CubeGame.Core.Rooms
 {
     // Represents a single room in the cube
     public class Room

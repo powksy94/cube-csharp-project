@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace CubeGame
+namespace CubeGame.Core.Entities
 {
     public class Player
     {
@@ -74,9 +74,9 @@ namespace CubeGame
         // Check if a position is within the grid bounds
         private bool IsInsideGrid(int x, int y, int z, int gridSize)
         {
-            return x >= 1 && x <= gridSize &&
-                    y >= 1 && y <= gridSize &&
-                    z >= 1 && z <= gridSize;
+            return x >= 0 && x <= gridSize &&
+                    y >= 0 && y <= gridSize &&
+                    z >= 0 && z <= gridSize;
         }
 
         // Kills the player (called by Trapsystem)
