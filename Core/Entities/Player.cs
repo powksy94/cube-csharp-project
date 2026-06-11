@@ -74,9 +74,9 @@ namespace CubeGame.Core.Entities
         // Check if a position is within the grid bounds
         private bool IsInsideGrid(int x, int y, int z, int gridSize)
         {
-            return x >= 0 && x <= gridSize &&
-                    y >= 0 && y <= gridSize &&
-                    z >= 0 && z <= gridSize;
+            return x >= 0 && x < gridSize &&
+                    y >= 0 && y < gridSize &&
+                    z >= 0 && z < gridSize;
         }
 
         // Kills the player (called by Trapsystem)

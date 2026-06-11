@@ -5,18 +5,24 @@ namespace CubeGame.Core.Rooms
 {
     public static class RoomGenerator
     {
-        private static Random _rng = new Random();
-
         // Generates room coordinates [x, y, z] based on position in the cube
         // Faithful to the film: numbers are not random, they follow prime logic
         public static int[] GenerateCoordinates(int x, int y, int z, int cubeSize)
         {
             // Each room coordinate = position * prime factor
-            int[] primes = { 1, 2, 3, 5, 7, 11, 13, 17, 19, 23 };
+            int[] pool = { 
+                1, 2, 3, 5, 7, 11, 13, 17, 19, 23, 25,
+                27, 29, 31, 32, 37, 41, 43, 47, 49, 53, 64, 125, 128
+            };
 
-            int cx = (x + 1) * primes[x % primes.Length];
-            int cy = (y + 1) * primes[y % primes.Length];
-            int cz = (z + 1) * primes[z % primes.Length];
+            int seed = (x * 73 + y * 37 + z * 17 + x * y * z + 1);
+            int cx = (pool[seed % pool.Length] % cubeSize) + 1;
+
+            seed = (x * 53 + y * 97 + z * 31 + (x + 1) * (z + 1));
+            int cy = (pool[seed % pool.Length] % cubeSize) + 1;
+
+            seed = (x * 19 + y * 61 + z * 89 + (y + 1) * (z + 1));
+            int cz = (pool[seed % pool.Length] % cubeSize) + 1;
 
             return new int[] { cx, cy, cz };
         }

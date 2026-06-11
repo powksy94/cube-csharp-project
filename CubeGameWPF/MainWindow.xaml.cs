@@ -20,4 +20,9 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
     }
+
+    private void BtnStart_Click(object sender, RoutedEventArgs e)
+    {
+        MessageBox.Show("Welcome to THE CUBE!");
+    }
 }
