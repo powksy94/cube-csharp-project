@@ -11,23 +11,6 @@ const double _half = roomSize / 2;
 const int _openWallColor = 0x2e7d32;
 const int _blockedWallColor = 0x424242;
 
-(int, int, int) _delta(Direction direction) {
-  switch (direction) {
-    case Direction.north:
-      return (0, 0, -1);
-    case Direction.south:
-      return (0, 0, 1);
-    case Direction.east:
-      return (1, 0, 0);
-    case Direction.west:
-      return (-1, 0, 0);
-    case Direction.up:
-      return (0, 1, 0);
-    case Direction.down:
-      return (0, -1, 0);
-  }
-}
-
 three.Mesh _buildWall({
   required double positionX,
   required double positionY,
@@ -52,7 +35,7 @@ three.Mesh _buildWall({
 
 List<three.Mesh> buildRoomWalls(CubeGrid grid, Player player) {
   bool isOpen(Direction direction) {
-    final (dx, dy, dz) = _delta(direction);
+    final (dx, dy, dz) = directionDelta(direction);
     return grid.isInsideGrid(player.x + dx, player.y + dy, player.z + dz);
   }
 

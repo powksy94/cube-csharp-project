@@ -7,10 +7,14 @@ import 'room_geometry.dart';
 class RoomSceneController {
   late final three.ThreeJS threeJs;
   List<three.Mesh> _currentWalls = [];
+  bool _isReady = false;
 
   RoomSceneController({required void Function() onSetupComplete}) {
     threeJs = three.ThreeJS(
-      onSetupComplete: onSetupComplete,
+      onSetupComplete: () {
+        _isReady = true;
+        onSetupComplete();
+      },
       setup: _setup,
     );
   }
@@ -46,6 +50,8 @@ class RoomSceneController {
   }
 
   void dispose() {
-    threeJs.dispose();
+    if (_isReady) {
+      threeJs.dispose();
+    }
   }
 }

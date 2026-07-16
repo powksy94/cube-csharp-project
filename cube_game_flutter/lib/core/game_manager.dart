@@ -70,6 +70,23 @@ class GameManager {
 
   CubeGrid get grid => _grid;
 
+  Map<Direction, List<int>?> peekAdjacentPlateNumbers() {
+    final result = <Direction, List<int>?>{};
+
+    for (final direction in Direction.values) {
+      final (dx, dy, dz) = directionDelta(direction);
+      final nx = _player.x + dx;
+      final ny = _player.y + dy;
+      final nz = _player.z + dz;
+
+      result[direction] = _grid.isInsideGrid(nx, ny, nz)
+          ? _grid.getRoom(nx, ny, nz).plateNumbers
+          : null;
+    }
+
+    return result;
+  }
+
   @override
   String toString() {
     return 'GameManager | Size: $size | Exit $_exit | $_player';

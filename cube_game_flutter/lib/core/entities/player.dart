@@ -1,5 +1,22 @@
 enum Direction { north, south, east, west, up, down }
 
+(int, int, int) directionDelta(Direction direction) {
+  switch (direction) {
+    case Direction.north:
+      return (0, 0, -1);
+    case Direction.south:
+      return (0, 0, 1);
+    case Direction.east:
+      return (1, 0, 0);
+    case Direction.west:
+      return (-1, 0, 0);
+    case Direction.up:
+      return (0, 1, 0);
+    case Direction.down:
+      return (0, -1, 0);
+  }
+}
+
 class Player {
   int x;
   int y;
@@ -25,30 +42,10 @@ class Player {
   bool tryMove(Direction direction, int gridSize) {
     if (!isAlive) return false;
 
-    int newX = x;
-    int newY = y;
-    int newZ = z;
-
-    switch (direction) {
-      case Direction.north:
-        newZ -= 1;
-        break;
-      case Direction.south:
-        newZ += 1;
-        break;
-      case Direction.east:
-        newX += 1;
-        break;
-      case Direction.west:
-        newX -= 1;
-        break;
-      case Direction.up:
-        newY += 1;
-        break;
-      case Direction.down:
-        newY -= 1;
-        break;
-    }
+    final (dx, dy, dz) = directionDelta(direction);
+    final newX = x + dx;
+    final newY = y + dy;
+    final newZ = z + dz;
 
     if (!_isInsideGrid(newX, newY, newZ, gridSize)) return false;
 
