@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:three_js/three_js.dart' as three;
+
+import 'core/game_manager.dart';
+import 'render/room_scene_controller.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,65 +13,46 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      title: 'CubeGame 3D Spike',
-      home: SpinningCubeDemo(),
+      title: 'CubeGame 3D Room Spike',
+      home: RoomSpikeScreen(),
     );
   }
 }
 
-class SpinningCubeDemo extends StatefulWidget {
-  const SpinningCubeDemo({super.key});
+class RoomSpikeScreen extends StatefulWidget {
+  const RoomSpikeScreen({super.key});
 
   @override
-  State<SpinningCubeDemo> createState() => _SpinningCubeDemoState();
+  State<RoomSpikeScreen> createState() => _RoomSpikeScreenState();
 }
 
-class _SpinningCubeDemoState extends State<SpinningCubeDemo> {
-  late final three.ThreeJS threeJs;
-  late three.Mesh cube;
+class _RoomSpikeScreenState extends State<RoomSpikeScreen> {
+  final GameManager _gameManager = GameManager(size: 10);
+  late final RoomSceneController _sceneController;
 
   @override
   void initState() {
     super.initState();
-    threeJs = three.ThreeJS(
-      onSetupComplete: () => setState(() {}),
-      setup: _setup,
+    _gameManager.startGame();
+    _sceneController = RoomSceneController(
+      onSetupComplete: () {
+        _sceneController.rebuildRoom(_gameManager.grid, _gameManager.player);
+        setState(() {});
+      },
     );
-  }
-
-  Future<void> _setup() async {
-    threeJs.camera = three.PerspectiveCamera(
-      45,
-      threeJs.width / threeJs.height,
-      1,
-      1000,
-    );
-    threeJs.camera.position.setValues(0, 0, 5);
-
-    threeJs.scene = three.Scene();
-
-    final geometry = three.BoxGeometry(1, 1, 1);
-    final material = three.MeshBasicMaterial({three.MaterialProperty.color: 0x00ff00});
-    cube = three.Mesh(geometry, material);
-    threeJs.scene.add(cube);
-
-    threeJs.addAnimationEvent((dt) {
-      cube.rotation.x += 0.5 * dt;
-      cube.rotation.y += 0.3 * dt;
-    });
   }
 
   @override
   void dispose() {
-    threeJs.dispose();
+    _sceneController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Spike: three_js spinning cube')),
-      body: threeJs.build(),
+      appBar: AppBar(title: const Text('Spike: room walls')),
+      body: _sceneController.threeJs.build(),
     );
   }
 }

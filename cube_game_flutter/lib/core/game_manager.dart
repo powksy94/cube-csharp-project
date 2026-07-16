@@ -68,6 +68,8 @@ class GameManager {
 
   Player get player => _player;
 
+  CubeGrid get grid => _grid;
+
   @override
   String toString() {
     return 'GameManager | Size: $size | Exit $_exit | $_player';
