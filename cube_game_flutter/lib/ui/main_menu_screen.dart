@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'game_screen.dart';
+import 'settings_screen.dart';
 
 class MainMenuScreen extends StatelessWidget {
   const MainMenuScreen({super.key});
@@ -52,6 +53,20 @@ class MainMenuScreen extends StatelessWidget {
                   ),
                 ),
                 child: const Text('ENTER INTO THE CUBE'),
+              ),
+            ),
+          ),
+          Align(
+            alignment: const Alignment(0, 0.25),
+            child: TextButton(
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                );
+              },
+              child: const Text(
+                'SETTINGS',
+                style: TextStyle(color: Color(0xff888888)),
               ),
             ),
           ),

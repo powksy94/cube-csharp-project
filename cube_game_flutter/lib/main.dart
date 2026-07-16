@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'settings/key_bindings.dart';
 import 'ui/main_menu_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await KeyBindings.instance.load();
   runApp(const MyApp());
 }
 
