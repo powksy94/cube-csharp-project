@@ -7,11 +7,12 @@ import '../core/grid/cube_grid.dart';
 
 const double roomSize = 4.0;
 const double _half = roomSize / 2;
+const double _hatchInsetRatio = 0.9;
 
-const int _openWallColor = 0x2e7d32;
-const int _blockedWallColor = 0x424242;
+const int _wallColor = 0x37474f;
+const int _hatchColor = 0x0d0d0d;
 
-three.Mesh _buildWall({
+List<three.Mesh> _buildWallUnit({
   required double positionX,
   required double positionY,
   required double positionZ,
@@ -19,74 +20,104 @@ three.Mesh _buildWall({
   required double rotationY,
   required bool isOpen,
 }) {
-  final geometry = three.PlaneGeometry(roomSize, roomSize);
-  final material = three.MeshBasicMaterial({
-    three.MaterialProperty.color: isOpen ? _openWallColor : _blockedWallColor,
+  final wallMaterial = three.MeshBasicMaterial({
+    three.MaterialProperty.color: _wallColor,
     three.MaterialProperty.side: three.DoubleSide,
   });
-
-  final wall = three.Mesh(geometry, material);
+  final wall = three.Mesh(
+    three.PlaneGeometry(roomSize, roomSize),
+    wallMaterial,
+  );
   wall.position.setValues(positionX, positionY, positionZ);
   wall.rotation.x = rotationX;
   wall.rotation.y = rotationY;
 
-  return wall;
+  if (!isOpen) {
+    return [wall];
+  }
+
+  final hatchMaterial = three.MeshBasicMaterial({
+    three.MaterialProperty.color: _hatchColor,
+    three.MaterialProperty.side: three.DoubleSide,
+  });
+  final hatch = three.Mesh(
+    three.PlaneGeometry(roomSize * 0.5, roomSize * 0.5),
+    hatchMaterial,
+  );
+  hatch.position.setValues(
+    positionX * _hatchInsetRatio,
+    positionY * _hatchInsetRatio,
+    positionZ * _hatchInsetRatio,
+  );
+  hatch.rotation.x = rotationX;
+  hatch.rotation.y = rotationY;
+
+  return [wall, hatch];
+}
+
+Map<Direction, bool> computeOpenDirections(CubeGrid grid, Player player) {
+  final result = <Direction, bool>{};
+
+  for (final direction in Direction.values) {
+    final (dx, dy, dz) = directionDelta(direction);
+    result[direction] =
+        grid.isInsideGrid(player.x + dx, player.y + dy, player.z + dz);
+  }
+
+  return result;
 }
 
 List<three.Mesh> buildRoomWalls(CubeGrid grid, Player player) {
-  bool isOpen(Direction direction) {
-    final (dx, dy, dz) = directionDelta(direction);
-    return grid.isInsideGrid(player.x + dx, player.y + dy, player.z + dz);
-  }
+  final openDirections = computeOpenDirections(grid, player);
 
   return [
-    _buildWall(
+    ..._buildWallUnit(
       positionX: 0,
       positionY: 0,
       positionZ: -_half,
       rotationX: 0,
       rotationY: 0,
-      isOpen: isOpen(Direction.north),
+      isOpen: openDirections[Direction.north]!,
     ),
-    _buildWall(
+    ..._buildWallUnit(
       positionX: 0,
       positionY: 0,
       positionZ: _half,
       rotationX: 0,
       rotationY: pi,
-      isOpen: isOpen(Direction.south),
+      isOpen: openDirections[Direction.south]!,
     ),
-    _buildWall(
+    ..._buildWallUnit(
       positionX: _half,
       positionY: 0,
       positionZ: 0,
       rotationX: 0,
       rotationY: -pi / 2,
-      isOpen: isOpen(Direction.east),
+      isOpen: openDirections[Direction.east]!,
     ),
-    _buildWall(
+    ..._buildWallUnit(
       positionX: -_half,
       positionY: 0,
       positionZ: 0,
       rotationX: 0,
       rotationY: pi / 2,
-      isOpen: isOpen(Direction.west),
+      isOpen: openDirections[Direction.west]!,
     ),
-    _buildWall(
+    ..._buildWallUnit(
       positionX: 0,
       positionY: _half,
       positionZ: 0,
       rotationX: pi / 2,
       rotationY: 0,
-      isOpen: isOpen(Direction.up),
+      isOpen: openDirections[Direction.up]!,
     ),
-    _buildWall(
+    ..._buildWallUnit(
       positionX: 0,
       positionY: -_half,
       positionZ: 0,
       rotationX: -pi / 2,
       rotationY: 0,
-      isOpen: isOpen(Direction.down),
+      isOpen: openDirections[Direction.down]!,
     ),
   ];
 }
