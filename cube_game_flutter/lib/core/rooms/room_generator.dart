@@ -33,7 +33,7 @@ List<Room> generateCube(int size) {
   return List<Room>.generate(grid.length, (i) => grid[i]!);
 }
 
-(int x, int y, int z) findExit(List<Room> grid, int size) {
+(int, int, int) findExit(List<Room> grid, int size) {
   for (int x = 0; x < size; x++) {
     for (int y = 0; y < size; y++) {
       for (int z = 0; z < size; z++) {

@@ -33,9 +33,9 @@ class CubeGrid {
         z == size - 1;
   }
 
-  (int x, int y, int z) findExit() => room_generator.findExit(_rooms, size);
+  (int, int, int) findExit() => room_generator.findExit(_rooms, size);
 
-  (int x, int y, int z) getRandomSafeStartPosition(Random rng) {
+  (int, int, int) getRandomSafeStartPosition(Random rng) {
     final candidates = <(int, int, int)>[];
 
     for (int x = 1; x <= size - 2; x++) {

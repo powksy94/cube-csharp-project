@@ -12,8 +12,8 @@ class Player {
   bool isAlive = true;
   int moveCount = 0;
 
-  final List<(int x, int y, int z)> _visitedRooms = [];
-  List<(int x, int y, int z)> get visitedRooms => List.unmodifiable(_visitedRooms);
+  final List<(int, int, int)> _visitedRooms = [];
+  List<(int, int, int)> get visitedRooms => List.unmodifiable(_visitedRooms);
 
   Player(this.startX, this.startY, this.startZ)
       : x = startX,
@@ -73,7 +73,7 @@ class Player {
     return _visitedRooms.contains((x, y, z));
   }
 
-  (int x, int y, int z) getPosition() => (x, y, z);
+  (int, int, int) getPosition() => (x, y, z);
 
   @override
   String toString() {
